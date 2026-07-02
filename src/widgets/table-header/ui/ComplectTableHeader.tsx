@@ -2,6 +2,7 @@ import CachedIcon from "@mui/icons-material/Cached";
 import DeleteIcon from "@mui/icons-material/Delete";
 import SaveAsIcon from "@mui/icons-material/SaveAs";
 import PlaylistAddCheckIcon from "@mui/icons-material/PlaylistAddCheck";
+import FactCheckIcon from "@mui/icons-material/FactCheck";
 import {
   Box,
   Button,
@@ -23,6 +24,7 @@ interface IComplectTableHeader {
   id?: string;
   onAfterDelete?: () => void;
   onBuildFundsClick?: () => void;
+  onCheckBibliographyClick?: () => void;
   onSyncApplied?: () => void;
 }
 
@@ -32,6 +34,7 @@ export function ComplectTableHeader({
   id,
   onAfterDelete,
   onBuildFundsClick,
+  onCheckBibliographyClick,
   onSyncApplied,
 }: IComplectTableHeader) {
   const [openDeleteConfirm, setOpenDeleteConfirm] = useState<boolean>(false);
@@ -115,6 +118,16 @@ export function ComplectTableHeader({
       >
         Добавить содержание рпд
       </Button>
+
+      <Button
+        variant="outlined"
+        startIcon={<FactCheckIcon />}
+        disabled={!isPageMode || !onCheckBibliographyClick}
+        onClick={onCheckBibliographyClick}
+      >
+        Проверить библиографию
+      </Button>
+
       <Button
         variant="contained"
         startIcon={<PlaylistAddCheckIcon />}

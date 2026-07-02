@@ -12,11 +12,13 @@ import { useComplectData, useComplectTableColumns } from "../hooks";
 import { complectTableOptions } from "../config";
 import type { TemplateData } from "../types";
 import { BuildFundsByComplectDialog } from "./BuildFundsByComplectDialog";
+import { CheckBibliographyDialog } from "./CheckBibliographyDialog";
 
 export function RpdComplectPage() {
   const { id: complectId } = useParams();
   const navigate = useNavigate();
   const [openBuildFunds, setOpenBuildFunds] = useState(false);
+  const [openCheckBibliography, setOpenCheckBibliography] = useState(false);
 
   const {
     complectMeta,
@@ -43,6 +45,7 @@ export function RpdComplectPage() {
         id={complectId}
         onAfterDelete={() => navigate(RedirectPath.COMPLECTS)}
         onBuildFundsClick={() => setOpenBuildFunds(true)}
+        onCheckBibliographyClick={() => setOpenCheckBibliography(true)}
         onSyncApplied={fetchComplectData}
       />
     ),
@@ -60,10 +63,10 @@ export function RpdComplectPage() {
         <MaterialReactTable table={table} />
       </Box>
       {complectId ? (
-        <BuildFundsByComplectDialog
-          open={openBuildFunds}
+        <CheckBibliographyDialog
+          open={openCheckBibliography}
           complectId={complectId}
-          onClose={() => setOpenBuildFunds(false)}
+          onClose={() => setOpenCheckBibliography(false)}
         />
       ) : null}
     </Box>
